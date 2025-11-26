@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能工厂设备监控与维护系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>工厂设备智能监控系统</h1>
+            <div class="header-info">
+                <span id="current-time"></span>
+                <span id="connection-status" class="status-connected">系统正常</span>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <!-- 设备概览卡片 -->
+            <div class="overview-cards">
+                <div class="card running">
+                    <h3>正常运行</h3>
+                    <div class="count" id="running-count">0</div>
+                </div>
+                <div class="card warning">
+                    <h3>需要维护</h3>
+                    <div class="count" id="warning-count">0</div>
+                </div>
+                <div class="card error">
+                    <h3>设备故障</h3>
+                    <div class="count" id="error-count">0</div>
+                </div>
+                <div class="card total">
+                    <h3>设备总数</h3>
+                    <div class="count" id="total-count">0</div>
+                </div>
+            </div>
+
+            <!-- 设备列表 -->
+            <div class="device-list">
+                <h2>设备监控</h2>
+                <div class="device-grid" id="device-grid">
+                    <!-- 设备卡片将通过JavaScript动态生成 -->
+                </div>
+            </div>
+
+            <!-- AI分析面板 -->
+            <div class="ai-panel">
+                <h2>智能分析</h2>
+                <div class="ai-content">
+                    <div class="ai-prediction">
+                        <h4>设备提醒</h4>
+                        <div id="prediction-results">
+                            <p>正在分析设备数据...</p>
+                        </div>
+                    </div>
+                    <div class="ai-recommendation">
+                        <h4>处理建议</h4>
+                        <div id="recommendation-results">
+                            <p>等待设备数据分析...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 语音控制面板 -->
+            <div class="voice-control">
+                <h2>语音助手</h2>
+                <div class="voice-content">
+                    <button id="voice-btn" class="voice-button">
+                        <span class="voice-icon">🎤</span>
+                        <span>开始语音控制</span>
+                    </button>
+                    <div id="voice-status" class="voice-status">点击按钮开始语音控制</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI分析模态框 -->
+    <div id="ai-analysis-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeAIAnalysisModal()">&times;</span>
+            <div id="ai-analysis-content"></div>
+        </div>
+    </div>
+
+    <!-- 添加设备模态框 -->
+    <div id="add-device-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" id="close-modal">&times;</span>
+            <h2>添加新设备</h2>
+            <form id="add-device-form">
+                <div class="form-group">
+                    <label for="device-name">设备名称:</label>
+                    <input type="text" id="device-name" name="device-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="device-type">设备类型:</label>
+                    <select id="device-type" name="device-type" required>
+                        <option value="生产设备">生产设备</option>
+                        <option value="装配设备">装配设备</option>
+                        <option value="检测设备">检测设备</option>
+                        <option value="输送设备">输送设备</option>
+                        <option value="快速成型">快速成型</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="device-location">设备位置:</label>
+                    <input type="text" id="device-location" name="device-location" required>
+                </div>
+                <div class="form-group">
+                    <label for="device-status">初始状态:</label>
+                    <select id="device-status" name="device-status" required>
+                        <option value="运行中">运行中</option>
+                        <option value="待机">待机</option>
+                        <option value="维护中">维护中</option>
+                        <option value="故障">故障</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">添加设备</button>
+                    <button type="button" class="btn-secondary" onclick="smartFactory.hideAddDeviceModal()">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 添加设备按钮 -->
+    <div class="floating-action-button">
+        <button id="add-device-btn" class="fab" onclick="smartFactory.showAddDeviceModal()">
+            <span>+</span>
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
